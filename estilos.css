@@ -1,0 +1,376 @@
+/* estilos.css
+   Estilos para "Agência Criativa Web"
+   Comentários explicativos foram adicionados para facilitar manutenção.
+*/
+
+/* --- Reset / base --- */
+:root{
+  /* Cores e espaçamentos em variáveis para fácil manutenção */
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#6b7280;
+  --accent:#0ea5a4; /* cor principal (teal) */
+  --accent-dark:#0f766e;
+  --radius:0.8rem;
+  --container-max:1200px;
+
+  /* Tipografia */
+  --ff-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --base-font: 1rem; /* 16px */
+  --scale-lg: 1.25rem; /* 20px */
+  --scale-xl: 2rem; /* 32px */
+}
+
+/* Box sizing e reset simples */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--ff-sans);
+  font-size: 100%; /* 16px */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* Container centralizado com unidades relativas */
+.container {
+  width: min(94%, var(--container-max));
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2rem 0;
+}
+
+/* --- Header / Navegação --- */
+.site-header {
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.logo-text {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+/* Navegação principal usando Flexbox */
+.nav {
+  display: block;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+.nav-list a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.5rem;
+}
+.nav-list a:hover,
+.nav-list a:focus {
+  color: var(--accent-dark);
+  background: rgba(14,165,164,0.06);
+  outline: none;
+}
+
+/* Botão hambúrguer (aparece em telas pequenas) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.hamburger {
+  display: block;
+  width: 1.6rem;
+  height: 0.12rem;
+  background: var(--text);
+  position: relative;
+  border-radius: 2px;
+}
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1.6rem;
+  height: 0.12rem;
+  background: var(--text);
+  border-radius: 2px;
+}
+.hamburger::before { top: -0.45rem; }
+.hamburger::after  { top: 0.45rem; }
+
+/* --- Hero / Banner --- */
+.hero {
+  padding: 3rem 0;
+  background: linear-gradient(120deg, rgba(14,165,164,0.05), transparent 40%);
+}
+.hero-inner {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  align-items: stretch;
+  min-height: 60vh;
+}
+
+/* Texto do hero */
+.hero-text {
+  flex: 1 1 44%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+.hero-text h1 {
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  margin: 0;
+  line-height: 1.05;
+}
+.lead {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 48rem;
+}
+
+/* CTA */
+.cta {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0.7rem;
+  font-weight: 700;
+}
+.cta:hover, .cta:focus { background: var(--accent-dark); }
+
+/* Imagem do hero */
+.hero-image {
+  flex: 1 1 46%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+  max-width: 640px;
+}
+
+/* --- Sobre --- */
+.sobre {
+  padding: 2.25rem 0;
+}
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+.sobre-text p { color: var(--muted); }
+.valores { margin-top: 1rem; color: var(--muted); }
+.sobre-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+/* --- Serviços (CSS Grid) --- */
+.servicos {
+  padding: 2.5rem 0;
+}
+.servicos-grid {
+  display: grid;
+  gap: 1.25rem;
+  /* layout responsivo: 3 colunas, reduz para 2 e 1 conforme largura */
+  grid-template-columns: repeat(3, 1fr);
+}
+.servico-card {
+  background: var(--card);
+  border-radius: 0.8rem;
+  padding: 1.25rem;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 11rem;
+}
+.servico-icon {
+  font-size: 1.6rem;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: linear-gradient(180deg, rgba(14,165,164,0.12), rgba(14,165,164,0.04));
+}
+
+/* --- Depoimentos --- */
+.depoimentos {
+  padding: 2rem 0;
+}
+.depoimentos-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+.depoimento {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  color: var(--muted);
+}
+.depoimento footer {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* --- Contato --- */
+.contato {
+  padding: 2.5rem 0;
+}
+.contato-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.contato-info p, .contato-info a { color: var(--muted); }
+.socials { margin-top: 1rem; display:flex; gap:0.75rem; flex-wrap:wrap;}
+.socials a { text-decoration:none; font-weight:600; color:var(--accent-dark); }
+
+.contato-form form {
+  display:flex;
+  flex-direction: column;
+  gap:0.75rem;
+}
+label { font-weight:600; font-size:0.95rem; color:var(--text); }
+input, textarea {
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(15,23,42,0.06);
+  background: #fff;
+  font-size: 1rem;
+}
+input:focus, textarea:focus {
+  outline: 2px solid rgba(14,165,164,0.18);
+  border-color: var(--accent);
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.7rem;
+  border: none;
+  font-weight:700;
+  cursor: pointer;
+}
+.btn:hover { background: var(--accent-dark); }
+
+/* --- Footer --- */
+.site-footer {
+  border-top: 1px solid rgba(15,23,42,0.04);
+  padding: 1.25rem 0;
+  background: transparent;
+}
+.footer-inner {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap:wrap;
+}
+.credit { color: var(--muted); }
+
+/* --- Responsividade (Media queries) --- */
+
+/* Tablets e telas médias */
+@media (max-width: 1024px) {
+  .servicos-grid { grid-template-columns: repeat(2, 1fr); }
+  .depoimentos-list { grid-template-columns: repeat(2, 1fr); }
+  .sobre-grid { grid-template-columns: 1fr; }
+  .hero-inner { flex-direction: column-reverse; min-height: auto; gap: 1.25rem; }
+  .hero-text { text-align: center; }
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+  /* Esconde menu normal, mostra botão hambúrguer */
+  .nav-list { display: none; }
+  .nav-toggle { display: inline-block; }
+
+  .nav.nav-open .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: var(--card);
+    position: absolute;
+    right: 1rem;
+    top: 70px;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+  }
+
+  .hero-inner { padding: 1rem 0; }
+
+  .servicos-grid { grid-template-columns: 1fr; }
+  .depoimentos-list { grid-template-columns: 1fr; }
+  .contato-grid { grid-template-columns: 1fr; }
+
+  .logo-text { display: none; } /* apenas ícone em telas muito pequenas para economizar espaço */
+}
+
+/* Pequenas otimizações para leitura em telas muito grandes */
+@media (min-width: 1400px) {
+  :root { --container-max: 1400px; }
+  .hero-inner { min-height: 72vh; }
+}
+
+/* Acessibilidade: foco visível */
+a:focus, button:focus, input:focus, textarea:focus {
+  outline-offset: 3px;
+  outline: 3px solid rgba(14,165,164,0.12);
+}
